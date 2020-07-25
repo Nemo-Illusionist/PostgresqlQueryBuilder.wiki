@@ -6,6 +6,17 @@ class Person
     public string Name { get; set; }
 }
 ```
+## `FROM` 
+### Query
+```cs
+_qb.From<Person>().ToQueryString();
+```
+### Result
+```sql
+SELECT p."Id"   AS "Id", 
+       p."Name" AS "Name" 
+FROM   "Person" AS p 
+```
 ## `SELECT` 
 ### Query
 ```cs
@@ -15,9 +26,9 @@ _qb.From<Person>()
 ```
 ### Result
 ```sql
-SELECT p."id"   AS "id", 
-       p."name" AS "Name" 
-FROM   "person" AS p 
+SELECT p."Id"   AS "id", 
+       p."Name" AS "Name" 
+FROM   "Person" AS p 
 ```
 ## `SELECT` with `WHERE`
 ### Query
@@ -29,7 +40,7 @@ _qb.From<Person>()
 ```
 ### Result
 ```sql
-SELECT p."id" AS "id", 
-FROM   "person" AS p 
-WHERE  p."id" = 5 
+SELECT p."Id" AS "id", 
+FROM   "Person" AS p 
+WHERE  p."Id" = 5 
 ```
