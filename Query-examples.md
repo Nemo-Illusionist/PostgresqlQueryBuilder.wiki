@@ -1,5 +1,5 @@
 For class
-```
+```cs
 class Person
 {
     public Guid Id { get; set; }
