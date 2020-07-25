@@ -44,3 +44,28 @@ SELECT p."Id" AS "id",
 FROM   "Person" AS p 
 WHERE  p."Id" = 5 
 ```
+## `SELECT DISTINCT`
+### Query
+```cs
+_qb.From<Person>()
+   .SelectDistinct(x => new {name = x.Name})
+   .ToQueryString();
+```
+### Result
+```sql
+SELECT DISTINCT p."Name" AS "name" 
+FROM            "Person" AS p 
+```
+## `DISTINCT ON`
+### Query
+```cs
+_qb.From<Person>()
+   .SelectDistinct(x => new {id = x.Id, name = x.Name}, x => x.name)
+   .ToQueryString();
+```
+### Result
+```sql
+SELECT DISTINCT ON (p."Name") p."Id"   AS "id", 
+                              p."Name" AS "name" 
+FROM                          "Person" AS p 
+```
